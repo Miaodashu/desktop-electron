@@ -1,0 +1,77 @@
+:root {
+  color-scheme: light;
+  font-family: "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(36, 116, 255, 0.18), transparent 38%),
+    linear-gradient(135deg, #eef4ff 0%, #f8fbff 42%, #eef7f3 100%);
+  color: #143049;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+}
+
+.card {
+  width: min(720px, 100%);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(20, 48, 73, 0.08);
+  border-radius: 28px;
+  box-shadow: 0 18px 60px rgba(20, 48, 73, 0.12);
+  padding: 32px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 12px;
+  color: #4f6b84;
+}
+
+h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+.summary,
+.hint {
+  margin: 16px 0 0;
+  line-height: 1.6;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 24px 0 0;
+}
+
+.meta div {
+  background: #f3f8ff;
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.meta dt {
+  color: #5f7790;
+  font-size: 13px;
+}
+
+.meta dd {
+  margin: 8px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+}

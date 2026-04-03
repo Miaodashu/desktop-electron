@@ -1,0 +1,87 @@
+{
+  "name": "keath-classroom-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Keath desktop shell for classroom delivery",
+  "main": "dist-electron/main/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "import:webapp": "node ./scripts/import-webapp.mjs",
+    "build": "npm run import:webapp && vite build && electron-builder",
+    "build:dir": "npm run import:webapp && vite build && electron-builder --dir",
+    "build:webapp": "cd /Users/zpp/zlyx/keath-app-web && npm run build:h5",
+    "package:webapp": "npm run build:webapp && npm run import:webapp",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "electron-log": "^5.4.1",
+    "electron-updater": "^6.6.2",
+    "fastify": "^5.3.3",
+    "mime-types": "^2.1.35",
+    "semver": "^7.7.1",
+    "vue": "^3.5.13",
+    "ws": "^8.18.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/mime-types": "^2.1.4",
+    "@types/node": "^22.14.1",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "electron": "^39.0.0",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.8.3",
+    "vite": "^6.2.6",
+    "vite-plugin-electron": "^0.29.0",
+    "vite-plugin-electron-renderer": "^0.14.6",
+    "vue-tsc": "^2.2.8"
+  },
+  "build": {
+    "appId": "ai.keath.classroom.desktop",
+    "productName": "Keath Classroom",
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "resources/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "build"
+    },
+    "extraResources": [
+      {
+        "from": "resources/webapp",
+        "to": "webapp"
+      }
+    ],
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://desktop-updates.kaichuangli.com/keath-classroom/stable"
+      }
+    ],
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.education"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "differentialPackage": true
+    }
+  }
+}
